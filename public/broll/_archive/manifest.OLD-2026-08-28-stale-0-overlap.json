@@ -1,0 +1,727 @@
+{
+  "version": "1.0",
+  "broll": [
+    {
+      "id": "atmo_cool_01",
+      "file": "broll/atmo_cool_01.mp4",
+      "duration": 10,
+      "tags": ["atmo", "opening", "intro", "atmosphere", "authority"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Deep navy ambient light gradients — opening / authority atmosphere"
+    },
+    {
+      "id": "atmo_cool_02",
+      "file": "broll/atmo_cool_02.mp4",
+      "duration": 10,
+      "tags": ["atmo", "particles", "data", "depth", "cinematic"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Abstract data field with glowing particles drifting in depth"
+    },
+    {
+      "id": "atmo_cool_03",
+      "file": "broll/atmo_cool_03.mp4",
+      "duration": 10,
+      "tags": ["atmo", "dust", "light", "particles", "elegant", "slow motion"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Macro dust particles in soft light beam — elegant quiet atmosphere"
+    },
+    {
+      "id": "atmo_cool_04",
+      "file": "broll/atmo_cool_04.mp4",
+      "duration": 10,
+      "tags": ["atmo", "glass", "light", "refraction", "luxury", "medical"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Soft blue light refracting through glass — luxury medical aesthetic"
+    },
+    {
+      "id": "atmo_cool_05",
+      "file": "broll/atmo_cool_05.mp4",
+      "duration": 10,
+      "tags": ["atmo", "grid", "minimal", "glow", "clean", "dark"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Ultra clean black background with faint grid lines and animated glow"
+    },
+    {
+      "id": "atmo_neutral_01",
+      "file": "broll/atmo_neutral_01.mp4",
+      "duration": 10,
+      "tags": ["atmo", "light", "mist", "volumetric", "calm", "minimal"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Soft volumetric light rays through mist in darkness — calm cinematic"
+    },
+    {
+      "id": "atmo_neutral_02",
+      "file": "broll/atmo_neutral_02.mp4",
+      "duration": 10,
+      "tags": ["atmo", "glass", "reflection", "light", "luxury", "shallow depth"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Macro glass surface catching moving light reflections — luxury tone"
+    },
+    {
+      "id": "atmo_cool_06",
+      "file": "broll/atmo_cool_06.mp4",
+      "duration": 10,
+      "tags": ["atmo", "orbs", "light", "orbiting", "elegant", "dark"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Slow orbiting faint light spheres in deep dark environment"
+    },
+    {
+      "id": "atmo_cool_07",
+      "file": "broll/atmo_cool_07.mp4",
+      "duration": 10,
+      "tags": ["atmo", "light", "surface", "texture", "minimal", "reveal"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Soft white light passing over matte black surface revealing texture"
+    },
+    {
+      "id": "atmo_neutral_03",
+      "file": "broll/atmo_neutral_03.mp4",
+      "duration": 10,
+      "tags": ["atmo", "glow", "pulse", "depth", "dark", "cinematic"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Dark background with gentle pulsing glow in distance — depth illusion"
+    },
+    {
+      "id": "atmo_cool_08",
+      "file": "broll/atmo_cool_08.mp4",
+      "duration": 10,
+      "tags": ["atmo", "grid", "perspective", "light", "dark", "minimal"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Subtle grid perspective fading into darkness with slow light travel"
+    },
+    {
+      "id": "atmo_neutral_04",
+      "file": "broll/atmo_neutral_04.mp4",
+      "duration": 10,
+      "tags": ["atmo", "blur", "abstract", "reflections", "light", "scientific"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Blurred scientific environment with shifting light reflections — abstract"
+    },
+    {
+      "id": "atmo_cool_09",
+      "file": "broll/atmo_cool_09.mp4",
+      "duration": 10,
+      "tags": ["atmo", "sweep", "light", "reflective", "horizontal", "minimal"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Slow horizontal light sweep across black reflective surface — clean minimal"
+    },
+    {
+      "id": "atmo_cool_10",
+      "file": "broll/atmo_cool_10.mp4",
+      "duration": 10,
+      "tags": ["atmo", "gradient", "blue", "black", "fade", "cinematic"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Soft gradient from deep blue to black — cinematic motion"
+    },
+    {
+      "id": "atmo_neutral_05",
+      "file": "broll/atmo_neutral_05.mp4",
+      "duration": 10,
+      "tags": ["atmo", "particles", "curved", "drift", "slow", "controlled"],
+      "mood": "neutral",
+      "category": "atmo",
+      "description": "Faint digital particles drifting in curved motion path — slow controlled"
+    },
+    {
+      "id": "damage_fire_01",
+      "file": "broll/damage_fire_01.mp4",
+      "duration": 10,
+      "tags": ["fire", "burn", "flame", "damage", "urgency", "inflammation", "cellular"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Extreme slow motion flame igniting in darkness — fire analogy for cellular damage"
+    },
+    {
+      "id": "damage_fire_02",
+      "file": "broll/damage_fire_02.mp4",
+      "duration": 10,
+      "tags": ["fire", "embers", "burn", "spread", "damage", "organic", "decay"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Glowing embers spreading across dark organic surface — symbolic biological burn"
+    },
+    {
+      "id": "damage_oxidative_01",
+      "file": "broll/damage_oxidative_01.mp4",
+      "duration": 10,
+      "tags": ["oxidative", "stress", "damage", "cellular", "inflammation", "chaos", "particles"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Microscopic red particles colliding chaotically — oxidative stress visualization"
+    },
+    {
+      "id": "damage_crack_01",
+      "file": "broll/damage_crack_01.mp4",
+      "duration": 10,
+      "tags": ["crack", "fracture", "damage", "break", "irreversible", "stress", "permanent"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Glass surface cracking under heat stress — irreversible damage threshold"
+    },
+    {
+      "id": "damage_decay_01",
+      "file": "broll/damage_decay_01.mp4",
+      "duration": 10,
+      "tags": ["decay", "flicker", "unstable", "damage", "darkness", "loss", "fade"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Dim flickering light struggling in darkness — instability and loss"
+    },
+    {
+      "id": "damage_spread_01",
+      "file": "broll/damage_spread_01.mp4",
+      "duration": 10,
+      "tags": ["spread", "contamination", "damage", "decay", "red", "fluid", "cellular"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Dark liquid with red glow spreading like contamination — disease progression"
+    },
+    {
+      "id": "damage_sparks_01",
+      "file": "broll/damage_sparks_01.mp4",
+      "duration": 10,
+      "tags": ["sparks", "fire", "damage", "fade", "decay", "orange", "dark"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Dim orange sparks drifting and fading in black environment — dying energy"
+    },
+    {
+      "id": "damage_melt_01",
+      "file": "broll/damage_melt_01.mp4",
+      "duration": 10,
+      "tags": ["melt", "deformation", "heat", "damage", "deteriorate", "decay", "slow"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Slow melting surface deformation under heat — tissue deterioration analogy"
+    },
+    {
+      "id": "damage_fracture_01",
+      "file": "broll/damage_fracture_01.mp4",
+      "duration": 10,
+      "tags": ["fracture", "crack", "break", "damage", "irreversible", "glass", "red"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Red glowing fracture lines forming inside glass structure — internal damage"
+    },
+    {
+      "id": "damage_tissue_01",
+      "file": "broll/damage_tissue_01.mp4",
+      "duration": 10,
+      "tags": ["tissue", "decay", "deteriorate", "damage", "organic", "atrophy", "scarring"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Organic surface deteriorating with dark patches spreading — tissue atrophy"
+    },
+    {
+      "id": "damage_collapse_01",
+      "file": "broll/damage_collapse_01.mp4",
+      "duration": 10,
+      "tags": ["collapse", "decay", "damage", "structural", "fail", "permanent"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Slow structural collapse in minimal environment — symbolic permanent loss"
+    },
+    {
+      "id": "damage_heat_01",
+      "file": "broll/damage_heat_01.mp4",
+      "duration": 10,
+      "tags": ["heat", "distortion", "damage", "tension", "stress", "haze"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Heat distortion waves moving across dark surface — cellular stress tension"
+    },
+    {
+      "id": "damage_pulse_01",
+      "file": "broll/damage_pulse_01.mp4",
+      "duration": 10,
+      "tags": ["pulse", "red", "unstable", "damage", "expand", "contract", "stress"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Unstable red light pulsing and contracting — internal biological stress"
+    },
+    {
+      "id": "damage_flow_01",
+      "file": "broll/damage_flow_01.mp4",
+      "duration": 10,
+      "tags": ["flow", "red", "erratic", "damage", "channels", "fluid", "unstable"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Glowing red fluid moving erratically through dark channels — disrupted flow"
+    },
+    {
+      "id": "damage_internal_01",
+      "file": "broll/damage_internal_01.mp4",
+      "duration": 10,
+      "tags": ["internal", "red", "pulse", "damage", "stress", "beneath", "hidden"],
+      "mood": "urgent",
+      "category": "damage",
+      "description": "Faint red glow pulsing beneath surface — hidden internal damage"
+    },
+    {
+      "id": "recovery_clarity_01",
+      "file": "broll/recovery_clarity_01.mp4",
+      "duration": 10,
+      "tags": ["clarity", "focus", "restore", "vision", "clear", "improve", "recover"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Blurred scene coming into sharp focus — vision restoration analogy"
+    },
+    {
+      "id": "recovery_cells_01",
+      "file": "broll/recovery_cells_01.mp4",
+      "duration": 10,
+      "tags": ["cells", "network", "restore", "connect", "heal", "biology", "stable"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Glowing blue particles connecting into stable network — cellular restoration"
+    },
+    {
+      "id": "recovery_flow_01",
+      "file": "broll/recovery_flow_01.mp4",
+      "duration": 10,
+      "tags": ["flow", "light", "pathways", "restore", "heal", "illuminate", "branching"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Liquid light flowing through branching pathways illuminating them — HOMING protocol"
+    },
+    {
+      "id": "recovery_growth_01",
+      "file": "broll/recovery_growth_01.mp4",
+      "duration": 10,
+      "tags": ["growth", "restore", "vibrant", "heal", "improve", "life", "timelapse"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Leaf restoring from dry to vibrant green — biological recovery and renewal"
+    },
+    {
+      "id": "recovery_clean_01",
+      "file": "broll/recovery_clean_01.mp4",
+      "duration": 10,
+      "tags": ["clean", "restore", "light", "wash", "clear", "remove", "heal"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Soft white light washing over surface removing dark particles — cleansing"
+    },
+    {
+      "id": "recovery_light_01",
+      "file": "broll/recovery_light_01.mp4",
+      "duration": 10,
+      "tags": ["light", "restore", "bright", "spread", "heal", "clear", "improve"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Cool blue light spreading evenly restoring brightness — vision improving"
+    },
+    {
+      "id": "recovery_network_01",
+      "file": "broll/recovery_network_01.mp4",
+      "duration": 10,
+      "tags": ["network", "organize", "restore", "order", "heal", "structure", "stable"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Organized energy pathways forming from chaos — system restoring order"
+    },
+    {
+      "id": "recovery_ripple_01",
+      "file": "broll/recovery_ripple_01.mp4",
+      "duration": 10,
+      "tags": ["ripple", "water", "calm", "balance", "restore", "peace", "stable"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Gentle ripple in clean water — calm balance restored"
+    },
+    {
+      "id": "recovery_bright_01",
+      "file": "broll/recovery_bright_01.mp4",
+      "duration": 10,
+      "tags": ["bright", "clarity", "improve", "restore", "light", "vision", "emerge"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Dark environment gradually brightening with clarity — vision emerging"
+    },
+    {
+      "id": "recovery_stable_01",
+      "file": "broll/recovery_stable_01.mp4",
+      "duration": 10,
+      "tags": ["stable", "calm", "light", "restore", "settle", "heal", "balance"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Calm stable light field replacing darkness — stability restored"
+    },
+    {
+      "id": "recovery_upward_01",
+      "file": "broll/recovery_upward_01.mp4",
+      "duration": 10,
+      "tags": ["upward", "rise", "particles", "improve", "hope", "restore", "ascend"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Particles drifting upward in harmony — hope and upward momentum"
+    },
+    {
+      "id": "recovery_surface_01",
+      "file": "broll/recovery_surface_01.mp4",
+      "duration": 10,
+      "tags": ["surface", "clarity", "restore", "reflective", "clear", "improve", "defined"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Reflective surface becoming clearer and more defined over time"
+    },
+    {
+      "id": "recovery_wave_01",
+      "file": "broll/recovery_wave_01.mp4",
+      "duration": 10,
+      "tags": ["wave", "energy", "restore", "cool", "sweep", "heal", "motion"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Cool toned energy wave moving across frame — healing momentum"
+    },
+    {
+      "id": "recovery_restore_01",
+      "file": "broll/recovery_restore_01.mp4",
+      "duration": 10,
+      "tags": ["restore", "light", "texture", "detail", "recover", "reveal", "heal"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Light restoring texture and detail in dark surface — recovery revealed"
+    },
+    {
+      "id": "recovery_balance_01",
+      "file": "broll/recovery_balance_01.mp4",
+      "duration": 10,
+      "tags": ["balance", "light", "calm", "restore", "even", "heal", "distribute"],
+      "mood": "hopeful",
+      "category": "recovery",
+      "description": "Balanced light distribution across minimal environment — equilibrium restored"
+    },
+    {
+      "id": "biology_eye_01",
+      "file": "broll/biology_eye_01.mp4",
+      "duration": 10,
+      "tags": ["eye", "iris", "vision", "macula", "retina", "sight", "biology"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Ultra macro human eye iris detail — credibility anchor for vision content"
+    },
+    {
+      "id": "biology_eye_02",
+      "file": "broll/biology_eye_02.mp4",
+      "duration": 10,
+      "tags": ["eye", "surface", "light", "vision", "retina", "texture", "biology"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Eye surface reflecting soft light with detailed texture — medical authority"
+    },
+    {
+      "id": "biology_blood_01",
+      "file": "broll/biology_blood_01.mp4",
+      "duration": 10,
+      "tags": ["blood", "cells", "vessel", "flow", "biology", "circulation", "cellular"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Red blood cells flowing smoothly through vessel — biological credibility"
+    },
+    {
+      "id": "biology_cell_01",
+      "file": "broll/biology_cell_01.mp4",
+      "duration": 10,
+      "tags": ["cell", "microscopic", "biology", "cellular", "fluid", "structure", "science"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Microscopic cellular environment floating in fluid — scientific authority"
+    },
+    {
+      "id": "biology_tissue_01",
+      "file": "broll/biology_tissue_01.mp4",
+      "duration": 10,
+      "tags": ["tissue", "fibers", "organic", "biology", "cellular", "macro", "structure"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Organic tissue fibers moving subtly under soft light — biological detail"
+    },
+    {
+      "id": "biology_pathway_01",
+      "file": "broll/biology_pathway_01.mp4",
+      "duration": 10,
+      "tags": ["pathway", "biology", "glow", "internal", "system", "flow", "cellular"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Internal biological pathways glowing faintly — HOMING protocol system view"
+    },
+    {
+      "id": "biology_neural_01",
+      "file": "broll/biology_neural_01.mp4",
+      "duration": 10,
+      "tags": ["neural", "connections", "pulse", "biology", "brain", "network", "cellular"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Neural connections pulsing softly in dark environment — nervous system activity"
+    },
+    {
+      "id": "biology_macro_01",
+      "file": "broll/biology_macro_01.mp4",
+      "duration": 10,
+      "tags": ["macro", "organic", "biology", "structure", "detail", "side light", "texture"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Organic structure illuminated from side lighting — macro biological detail"
+    },
+    {
+      "id": "biology_flow_01",
+      "file": "broll/biology_flow_01.mp4",
+      "duration": 10,
+      "tags": ["flow", "fluid", "biology", "circulation", "smooth", "system", "clean"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Fluid circulating smoothly through biological system — healthy circulation"
+    },
+    {
+      "id": "biology_structure_01",
+      "file": "broll/biology_structure_01.mp4",
+      "duration": 10,
+      "tags": ["structure", "microscopic", "biology", "align", "organize", "pattern", "cellular"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Microscopic structures aligning in organized pattern — biological order"
+    },
+    {
+      "id": "biology_lab_01",
+      "file": "broll/biology_lab_01.mp4",
+      "duration": 10,
+      "tags": ["lab", "laboratory", "science", "clinical", "research", "credibility", "medical"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Clean sterile lab environment with soft reflections — scientific credibility"
+    },
+    {
+      "id": "biology_rhythm_01",
+      "file": "broll/biology_rhythm_01.mp4",
+      "duration": 10,
+      "tags": ["rhythm", "pulse", "biology", "heartbeat", "cellular", "cycle", "calm"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Subtle biological pulsing rhythm — natural cellular cycle"
+    },
+    {
+      "id": "biology_exchange_01",
+      "file": "broll/biology_exchange_01.mp4",
+      "duration": 10,
+      "tags": ["exchange", "fluid", "biology", "transfer", "cellular", "smooth", "system"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Fluid exchange visualization with smooth transitions — cellular nutrient transfer"
+    },
+    {
+      "id": "biology_system_01",
+      "file": "broll/biology_system_01.mp4",
+      "duration": 10,
+      "tags": ["system", "flow", "biology", "steady", "internal", "uninterrupted", "cellular"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Internal system flow moving steadily without interruption — healthy biology"
+    },
+    {
+      "id": "biology_detail_01",
+      "file": "broll/biology_detail_01.mp4",
+      "duration": 10,
+      "tags": ["detail", "macro", "biology", "texture", "organic", "surface", "fine"],
+      "mood": "neutral",
+      "category": "biology",
+      "description": "Macro biological surface with fine texture detail — microscopic credibility"
+    },
+    {
+      "id": "analogy_rotary_01",
+      "file": "broll/analogy_rotary_01.mp4",
+      "duration": 10,
+      "tags": ["rotary", "phone", "outdated", "old", "areds", "obsolete", "antiquated"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Vintage rotary phone in dim spotlight — AREDS is a rotary phone analogy"
+    },
+    {
+      "id": "analogy_modern_01",
+      "file": "broll/analogy_modern_01.mp4",
+      "duration": 10,
+      "tags": ["modern", "phone", "new", "upgrade", "homing", "advanced", "iphone"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Modern smartphone glowing in darkness — HOMING as the iPhone upgrade"
+    },
+    {
+      "id": "analogy_mechanical_01",
+      "file": "broll/analogy_mechanical_01.mp4",
+      "duration": 10,
+      "tags": ["mechanical", "gears", "old", "system", "outdated", "imperfect", "slow"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Old mechanical gears turning imperfectly — outdated treatment system"
+    },
+    {
+      "id": "analogy_digital_01",
+      "file": "broll/analogy_digital_01.mp4",
+      "duration": 10,
+      "tags": ["digital", "system", "modern", "precise", "clean", "organized", "new"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Clean digital system displaying smooth organized patterns — modern precision"
+    },
+    {
+      "id": "analogy_outdated_01",
+      "file": "broll/analogy_outdated_01.mp4",
+      "duration": 10,
+      "tags": ["outdated", "unused", "shadow", "old", "obsolete", "replaced", "areds"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Outdated device sitting unused in shadow — standard care left behind"
+    },
+    {
+      "id": "analogy_navigation_01",
+      "file": "broll/analogy_navigation_01.mp4",
+      "duration": 10,
+      "tags": ["navigation", "path", "direction", "precise", "digital", "clear", "forward"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Clean digital path visualization moving forward — HOMING as clear direction"
+    },
+    {
+      "id": "analogy_confusion_01",
+      "file": "broll/analogy_confusion_01.mp4",
+      "duration": 10,
+      "tags": ["confusion", "lost", "spinning", "direction", "broken", "outdated", "no path"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Broken navigation tool spinning without direction — no clear treatment path"
+    },
+    {
+      "id": "analogy_contrast_01",
+      "file": "broll/analogy_contrast_01.mp4",
+      "duration": 10,
+      "tags": ["contrast", "old", "new", "dim", "bright", "before", "after", "upgrade"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Dim old light vs bright modern light — old path vs new path contrast"
+    },
+    {
+      "id": "analogy_decay_01",
+      "file": "broll/analogy_decay_01.mp4",
+      "duration": 10,
+      "tags": ["decay", "worn", "old", "deteriorate", "age", "obsolete", "outdated"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Worn object showing age and deterioration — what happens without intervention"
+    },
+    {
+      "id": "analogy_precision_01",
+      "file": "broll/analogy_precision_01.mp4",
+      "duration": 10,
+      "tags": ["precision", "modern", "tool", "flawless", "clean", "advanced", "homing"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Modern precise tool operating flawlessly — HOMING protocol precision"
+    },
+    {
+      "id": "analogy_transition_01",
+      "file": "broll/analogy_transition_01.mp4",
+      "duration": 10,
+      "tags": ["transition", "chaos", "order", "change", "shift", "before", "after", "transform"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Chaotic system transitioning into smooth controlled system — treatment shift"
+    },
+    {
+      "id": "analogy_environment_01",
+      "file": "broll/analogy_environment_01.mp4",
+      "duration": 10,
+      "tags": ["environment", "clutter", "clean", "transform", "minimal", "clear", "order"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Cluttered space transforming into clean minimal environment — clarity from chaos"
+    },
+    {
+      "id": "analogy_old_new_01",
+      "file": "broll/analogy_old_new_01.mp4",
+      "duration": 10,
+      "tags": ["old", "new", "contrast", "activate", "replace", "upgrade", "modern"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Old technology static while modern system activates — AREDS vs HOMING"
+    },
+    {
+      "id": "analogy_upgrade_01",
+      "file": "broll/analogy_upgrade_01.mp4",
+      "duration": 10,
+      "tags": ["upgrade", "transition", "interface", "modern", "clean", "replace", "new"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Transition from outdated interface to modern clean system — the upgrade"
+    },
+    {
+      "id": "analogy_shift_01",
+      "file": "broll/analogy_shift_01.mp4",
+      "duration": 10,
+      "tags": ["shift", "dark", "bright", "structured", "clarity", "transform", "new path"],
+      "mood": "neutral",
+      "category": "analogy",
+      "description": "Dark unclear system shifting into bright structured clarity — the paradigm shift"
+    },
+    {
+      "id": "dry_amd_01",
+      "file": "broll/dry_amd_01.mp4",
+      "duration": 6,
+      "tags": ["dry macular degeneration", "dry amd", "drusen", "geographic atrophy", "retina", "macula", "eye disease", "progression", "atrophy"],
+      "mood": "scientific",
+      "category": "dry_amd",
+      "description": "Dry macular degeneration — clinical footage for dry AMD avatar VSLs"
+    },
+    {
+      "id": "wet_amd_01",
+      "file": "broll/wet_amd_01.mp4",
+      "duration": 6,
+      "tags": ["wet macular degeneration", "wet amd", "neovascular", "choroidal neovascularization", "anti-vegf", "injections", "bleeding", "leaking", "retina", "macula"],
+      "mood": "urgent",
+      "category": "wet_amd",
+      "description": "Wet macular degeneration — clinical footage for wet AMD avatar VSLs"
+    },
+    {
+      "id": "dry_wet_amd_01",
+      "file": "broll/dry_wet_amd_01.mp4",
+      "duration": 10,
+      "tags": ["dry wet macular degeneration", "mixed amd", "one eye dry one eye wet", "asymmetric amd", "dry wet", "both eyes", "macula", "retina", "progression", "combination"],
+      "mood": "urgent",
+      "category": "dry_wet_amd",
+      "description": "Mixed dry/wet AMD — clinical footage for one dry eye one wet eye avatar VSLs"
+    },
+    {
+      "id": "family_history_01",
+      "file": "broll/family_history_01.mp4",
+      "duration": 6,
+      "tags": ["family history", "hereditary", "genetic risk", "prevention", "at risk", "family macular degeneration", "inherited", "proactive", "early intervention"],
+      "mood": "emotional",
+      "category": "family_history",
+      "description": "Family history of macular degeneration — prevention avatar footage clip 1"
+    },
+    {
+      "id": "family_history_02",
+      "file": "broll/family_history_02.mp4",
+      "duration": 6,
+      "tags": ["family history", "hereditary", "genetic risk", "prevention", "at risk", "family macular degeneration", "inherited", "proactive", "early intervention"],
+      "mood": "emotional",
+      "category": "family_history",
+      "description": "Family history of macular degeneration — prevention avatar footage clip 2"
+    }
+  ],
+  "aroll": [],
+  "_note": "ATMO = background/vibe layers only. All other categories = hard cuts between text scenes. DRY_AMD / WET_AMD / DRY_WET_AMD / FAMILY_HISTORY = narrow avatar-specific categories for VSL targeting."
+}
