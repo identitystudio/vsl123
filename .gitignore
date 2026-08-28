@@ -70,3 +70,11 @@ public/broll/*.avi
 
 # Raw harvested ChatGPT/Codex corpus — SENSITIVE, local only, never commit/push
 knowledge-training-import/
+
+# Internal ops / fleet notes — NEVER in the business repo
+CLAUDE_VSCODE_FIX.md
+CODING_VPN_RUNBOOK.md
+TIMECOP.md
+ella/
+.vault/
+AgentShare/
