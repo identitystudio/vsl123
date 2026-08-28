@@ -74,12 +74,26 @@ export interface Slide {
   infographicVisual?: InfographicVisual; // The visual element (SVG/icon/emoji)
   absorbedSlideIds?: string[];           // IDs of slides bundled into this one
 
+  // B-roll video clip
+  videoClip?: VideoClip;
+
   // Metadata
   sceneNumber?: number;
   sceneTitle?: string;
   emotion?: string;
   imageKeyword?: string;
   reviewed?: boolean;
+}
+
+export interface VideoClip {
+  filename: string;
+  publicPath: string;
+  shotCategory: string;
+  primarySubject?: string;
+  matchReason?: string;
+  suggestedGrokPrompt?: string;
+  displayMode: 'video-split' | 'video-fullscreen';
+  videoPositionY?: number; // 0-100%, vertical crop for split mode
 }
 
 export interface AudioSettings {
@@ -116,6 +130,7 @@ export interface ProjectSettings {
   audio?: AudioSettings;
   selectedSlideIndex?: number;
   infographicData?: InfographicData;
+  brollNiche?: string;
 }
 
 export interface DbSlide {

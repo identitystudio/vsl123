@@ -75,6 +75,7 @@ interface SlidePreviewProps {
   scale?: number;
   onHeadshotClick?: () => void;
   onSplitImageDrag?: (newPositionY: number) => void;
+  onSplitVideoDrag?: (newPositionY: number) => void;
   onImageDoubleClick?: () => void;
   onWordClick?: (word: string) => void;
 }
@@ -141,8 +142,9 @@ function WordSpan({
   );
 }
 
-export function SlidePreview({ slide, scale = 1, onHeadshotClick, onSplitImageDrag, onImageDoubleClick, onWordClick }: SlidePreviewProps) {
+export function SlidePreview({ slide, scale = 1, onHeadshotClick, onSplitImageDrag, onSplitVideoDrag, onImageDoubleClick, onWordClick }: SlidePreviewProps) {
   const [isDragging, setIsDragging] = useState(false);
+  const [isVideoDragging, setIsVideoDragging] = useState(false);
   const dragStartY = useRef(0);
   const dragStartPos = useRef(50);
 
@@ -155,13 +157,37 @@ export function SlidePreview({ slide, scale = 1, onHeadshotClick, onSplitImageDr
 
     const handleMove = (ev: MouseEvent) => {
       const delta = ev.clientY - dragStartY.current;
-      const sensitivity = 0.3 / scale; // adjust for preview scale
+      const sensitivity = 0.3 / scale;
       const newPos = Math.max(0, Math.min(100, dragStartPos.current + delta * sensitivity));
       onSplitImageDrag(Math.round(newPos));
     };
 
     const handleUp = () => {
       setIsDragging(false);
+      window.removeEventListener('mousemove', handleMove);
+      window.removeEventListener('mouseup', handleUp);
+    };
+
+    window.addEventListener('mousemove', handleMove);
+    window.addEventListener('mouseup', handleUp);
+  };
+
+  const handleSplitVideoDragStart = (e: React.MouseEvent) => {
+    if (!onSplitVideoDrag) return;
+    e.preventDefault();
+    setIsVideoDragging(true);
+    dragStartY.current = e.clientY;
+    dragStartPos.current = slide.videoClip?.videoPositionY ?? 50;
+
+    const handleMove = (ev: MouseEvent) => {
+      const delta = ev.clientY - dragStartY.current;
+      const sensitivity = 0.3 / scale;
+      const newPos = Math.max(0, Math.min(100, dragStartPos.current + delta * sensitivity));
+      onSplitVideoDrag(Math.round(newPos));
+    };
+
+    const handleUp = () => {
+      setIsVideoDragging(false);
       window.removeEventListener('mousemove', handleMove);
       window.removeEventListener('mouseup', handleUp);
     };
@@ -190,6 +216,10 @@ export function SlidePreview({ slide, scale = 1, onHeadshotClick, onSplitImageDr
   const isSplit = slide.style.background === 'split' || displayMode === 'split';
   const isImageBg = slide.style.background === 'image' && hasImageUrl;
 
+  const hasVideo = !!slide.videoClip;
+  const videoFull = hasVideo && slide.videoClip?.displayMode === 'video-fullscreen';
+  const videoSplit = hasVideo && slide.videoClip?.displayMode === 'video-split';
+
   return (
     <div
       className="relative overflow-hidden rounded-lg"
@@ -203,6 +233,55 @@ export function SlidePreview({ slide, scale = 1, onHeadshotClick, onSplitImageDr
             : bgColor,
       }}
     >
+      {/* Video fullscreen — pure B-roll, no text */}
+      {videoFull && (
+        <video
+          src={slide.videoClip!.publicPath}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      )}
+
+      {/* Video split — video top panel, white text panel below */}
+      {videoSplit && (
+        <div
+          className={`absolute top-0 left-0 right-0 overflow-hidden ${onSplitVideoDrag ? 'cursor-ns-resize' : ''}`}
+          style={{ height: `${slide.style.splitRatio || 50}%` }}
+          onMouseDown={onSplitVideoDrag ? handleSplitVideoDragStart : undefined}
+        >
+          <video
+            src={slide.videoClip!.publicPath}
+            autoPlay
+            muted
+            loop
+            playsInline
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: `center ${slide.videoClip!.videoPositionY ?? 50}%`,
+            }}
+          />
+          {onSplitVideoDrag && !isVideoDragging && (
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity bg-black/10">
+              <span className="text-white text-xs font-medium bg-black/50 px-2 py-1 rounded">
+                Drag to reposition
+              </span>
+            </div>
+          )}
+          {isVideoDragging && (
+            <div className="absolute inset-0 flex items-center justify-center bg-black/10">
+              <span className="text-white text-xs font-medium bg-black/50 px-2 py-1 rounded">
+                Repositioning...
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Background image — blurred mode */}
       {/* Slider = crispness: 0 = max blur, 100 = fully crisp */}
       {/* Always has an overlay: dark for white text, light for black text */}
@@ -295,11 +374,12 @@ export function SlidePreview({ slide, scale = 1, onHeadshotClick, onSplitImageDr
         </div>
       )}
 
-      {/* Text content (with optional headshot above) */}
+      {/* Text content (with optional headshot above) — hidden in fullscreen video mode */}
+      {!videoFull && (
       <div
         className="relative z-10 flex flex-col items-center justify-center px-8"
         style={
-          isSplit && hasImageUrl
+          (isSplit && hasImageUrl) || videoSplit
             ? {
                 position: 'absolute',
                 bottom: 0,
@@ -309,6 +389,7 @@ export function SlidePreview({ slide, scale = 1, onHeadshotClick, onSplitImageDr
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                backgroundColor: videoSplit ? '#ffffff' : undefined,
               }
             : { height: '100%' }
         }
@@ -415,6 +496,7 @@ export function SlidePreview({ slide, scale = 1, onHeadshotClick, onSplitImageDr
           </>
         )}
       </div>
+      )}
     </div>
   );
 }

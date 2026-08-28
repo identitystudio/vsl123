@@ -41,3 +41,32 @@ yarn-error.log*
 next-env.d.ts
 
 /src/generated/prisma
+
+# ── Phase 0 safety: secrets & credential-like files ──
+# NOTE: random*.txt and confirmsignup.txt are ALREADY tracked in git history.
+# .gitignore does not untrack existing files — these patterns protect future
+# copies. Owner review + history scrub decision pending.
+random*.txt
+confirmsignup.txt
+*secret*
+*credential*
+*.key
+*.keys
+# bare "*key*" deliberately NOT used — it would ignore legit code
+# (e.g. src/app/api/image-keyword/)
+
+# ── Phase 0 safety: local media library stays OUT of git (259 MB, 116 clips) ──
+# metadata files (.md / .yml) in public/broll remain trackable
+public/broll/*.mp4
+public/broll/*.mov
+public/broll/*.webm
+public/broll/*.avi
+
+# local workspace vault payloads stay out of git
+.vault/local/
+.vault/*.value
+.vault/*.payload
+.vault/*.private
+
+# Raw harvested ChatGPT/Codex corpus — SENSITIVE, local only, never commit/push
+knowledge-training-import/

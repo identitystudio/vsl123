@@ -1,6 +1,30 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
+function isMissingRefreshTokenError(error: unknown) {
+  if (!error || typeof error !== 'object') return false;
+
+  const authError = error as { name?: string; message?: string; code?: string };
+  return (
+    authError.name === 'AuthApiError' &&
+    (authError.code === 'refresh_token_not_found' ||
+      authError.message?.includes('Invalid Refresh Token') ||
+      authError.message?.includes('Refresh Token Not Found'))
+  );
+}
+
+function isSupabaseAuthCookie(name: string) {
+  return /^sb-.+-auth-token(?:\.\d+)?$/.test(name);
+}
+
+function clearSupabaseAuthCookies(request: NextRequest, response: NextResponse) {
+  request.cookies.getAll().forEach(({ name }) => {
+    if (!isSupabaseAuthCookie(name)) return;
+
+    response.cookies.set(name, '', { path: '/', maxAge: 0 });
+  });
+}
+
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
@@ -25,9 +49,25 @@ export async function updateSession(request: NextRequest) {
     }
   );
 
+  const userResult = await supabase.auth
+    .getUser()
+    .catch((error) => {
+      if (!isMissingRefreshTokenError(error)) {
+        throw error;
+      }
+
+      return { data: { user: null }, error };
+    });
+
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+    error,
+  } = userResult;
+  const hasStaleSession = isMissingRefreshTokenError(error);
+
+  if (hasStaleSession) {
+    clearSupabaseAuthCookies(request, supabaseResponse);
+  }
 
   // Protected routes — redirect to login if not authenticated
   const isProtectedRoute =
@@ -37,7 +77,13 @@ export async function updateSession(request: NextRequest) {
   if (!user && isProtectedRoute) {
     const url = request.nextUrl.clone();
     url.pathname = '/auth/login';
-    return NextResponse.redirect(url);
+    const redirectResponse = NextResponse.redirect(url);
+
+    if (hasStaleSession) {
+      clearSupabaseAuthCookies(request, redirectResponse);
+    }
+
+    return redirectResponse;
   }
 
   // If logged in and hitting auth pages, redirect to dashboard

@@ -326,16 +326,9 @@ export function SlideReviewer({
 
     setSlides(updated);
 
-    // Move to next slide and keep editing, or close if done
-    if (currentIndex < updated.length - 1) {
-      const nextIndex = currentIndex + 1;
-      setCurrentIndex(nextIndex);
-      setEditing(true);
-      setEditSlide({ ...updated[nextIndex] });
-    } else {
-      setEditing(false);
-      setEditSlide(null);
-    }
+    // Stay on this slide — user switches slides / exits edit manually
+    setEditSlide({ ...slideToSave });
+    toast.success('Saved');
   };
 
   const handleApplyStyleToAll = () => {
@@ -530,6 +523,17 @@ export function SlideReviewer({
                   backgroundImage: {
                     ...editSlide.backgroundImage!,
                     imagePositionY: newPosY,
+                  },
+                })
+              : undefined
+          }
+          onSplitVideoDrag={
+            editing && editSlide?.videoClip?.displayMode === 'video-split'
+              ? (newPosY) => setEditSlide({
+                  ...editSlide!,
+                  videoClip: {
+                    ...editSlide!.videoClip!,
+                    videoPositionY: newPosY,
                   },
                 })
               : undefined

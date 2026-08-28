@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Sparkles, FileText, MousePointer2 } from 'lucide-react';
+import { Sparkles, FileText, MousePointer2, Film } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -379,6 +379,7 @@ export function ScriptInput({
   const [saving, setSaving] = useState(false);
   const [progress, setProgress] = useState(0);
   const [showOptions, setShowOptions] = useState(false);
+  const [brollNiche, setBrollNiche] = useState<string | null>('macular-degeneration');
   const updateProject = useUpdateProject();
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -703,7 +704,61 @@ export function ScriptInput({
 
       setProgress(60);
 
-      // Step 3: Fetch images for ALL slides (user requested every slide has images)
+      // Step 3 (new): B-roll matching (if niche selected)
+      const brollMatchedSlideIds = new Set<string>();
+      if (brollNiche) {
+        toast.info('Matching B-roll to your script...');
+        try {
+          const libResponse = await fetch('/api/broll-library', { signal });
+          if (libResponse.ok) {
+            const { clips } = await libResponse.json();
+            if (clips?.length > 0) {
+              const matchResponse = await fetch('/api/match-broll', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  slides: styledSlides.map(s => ({
+                    id: s.id,
+                    text: s.fullScriptText,
+                    emotion: s.emotion,
+                    sceneTitle: s.sceneTitle,
+                  })),
+                  clips,
+                }),
+                signal,
+              });
+              if (matchResponse.ok) {
+                const { matches } = await matchResponse.json();
+                for (const match of matches || []) {
+                  if (!match.filename) continue;
+                  const clip = clips.find((c: { filename: string }) => c.filename === match.filename);
+                  if (!clip) continue;
+                  const slideIndex = styledSlides.findIndex(s => s.id === match.slideId);
+                  if (slideIndex !== -1) {
+                    styledSlides[slideIndex].videoClip = {
+                      filename: clip.filename,
+                      publicPath: clip.publicPath,
+                      shotCategory: clip.shotCategory,
+                      primarySubject: clip.primarySubject,
+                      matchReason: match.matchReason,
+                      suggestedGrokPrompt: match.suggestedGrokPrompt,
+                      displayMode: 'video-split',
+                    };
+                    brollMatchedSlideIds.add(match.slideId);
+                  }
+                }
+                console.log(`%c🎬 B-ROLL MATCHED: ${brollMatchedSlideIds.size}/${styledSlides.length} slides`, 'background: #E91E63; color: white; font-size: 12px; padding: 2px 6px; border-radius: 4px;');
+              }
+            }
+          }
+        } catch (err) {
+          if ((err as Error).message === 'AbortError') throw err;
+          console.warn('B-roll matching failed, continuing without clips:', err);
+        }
+      }
+
+      setProgress(65);
+
       // Generate default keyword from script text if none provided
       const generateKeywordFromText = (text: string): string => {
         // Extract key nouns/words from the script text for image search
@@ -721,7 +776,7 @@ export function ScriptInput({
       });
 
       const slidesNeedingImages = styledSlides.filter(
-        (s) => !s.backgroundImage?.url
+        (s) => !s.backgroundImage?.url && !s.videoClip
       );
 
       console.log(`%c🖼️ FETCHING IMAGES: ${slidesNeedingImages.length}/${styledSlides.length} slides`, 'background: #FF9800; color: white; font-size: 12px; padding: 2px 6px; border-radius: 4px;');
@@ -840,7 +895,7 @@ export function ScriptInput({
 
         // Update progress granularly for every single image
         const totalSteps = slidesNeedingImages.length;
-        const currentProgress = 60 + ((i + 1) / totalSteps) * 25;
+        const currentProgress = 65 + ((i + 1) / totalSteps) * 20;
         setProgress(currentProgress);
       }
       
@@ -886,12 +941,17 @@ export function ScriptInput({
 
       const imageCount = styledSlides.filter((s) => s.backgroundImage?.url).length;
       const infographicCount = styledSlides.filter((s) => s.isInfographic).length;
+      const brollCount = brollMatchedSlideIds.size;
 
-      if (imageCount === 0) {
+      if (imageCount === 0 && brollCount === 0) {
         toast.error('AI credits balance is not sufficient. (0 images generated)');
       } else {
+        const parts = [];
+        if (imageCount > 0) parts.push(`${imageCount} images`);
+        if (brollCount > 0) parts.push(`${brollCount} B-roll clips`);
+        if (infographicCount > 0) parts.push(`${infographicCount} infographics`);
         toast.success(
-          `${styledSlides.length} slides styled with ${imageCount} images${infographicCount > 0 ? ` and ${infographicCount} infographics` : ''}. Magic complete!`
+          `${styledSlides.length} slides styled with ${parts.join(', ')}. Magic complete!`
         );
       }
       console.log('━'.repeat(50));
@@ -983,6 +1043,28 @@ export function ScriptInput({
         </div>
 
         <h1 className="text-3xl font-bold">Paste Your VSL Script.</h1>
+
+        {/* B-roll niche selector */}
+        <div className="w-full flex items-center gap-2">
+          <span className="text-sm text-gray-500">B-roll niche:</span>
+          <button
+            type="button"
+            onClick={() => setBrollNiche(n => n ? null : 'macular-degeneration')}
+            disabled={generating}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border transition-all ${
+              brollNiche
+                ? 'bg-black text-white border-black'
+                : 'bg-white text-gray-500 border-gray-300 hover:border-gray-500'
+            }`}
+          >
+            <Film className="w-3.5 h-3.5" />
+            Macular Degeneration
+            {brollNiche && <span className="ml-0.5 opacity-70">✓</span>}
+          </button>
+          {!brollNiche && (
+            <span className="text-xs text-gray-400">off — uses stock images only</span>
+          )}
+        </div>
 
         {/* Script textarea */}
         <Textarea
